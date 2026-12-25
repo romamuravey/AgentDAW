@@ -1,0 +1,26 @@
+# Rust build artifacts
+/target/
+**/*.rs.bk
+*.pdb
+
+# Rendered example audio & test WAV outputs
+examples/out/*.wav
+examples/out/
+*.wav
+
+# Prebuilt binaries (publish via GitHub Releases)
+*.exe
+
+# Temporary & OS files
+*.tmp
+*.bak
+*.log
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE / Editor folders
+.vscode/
+.idea/
