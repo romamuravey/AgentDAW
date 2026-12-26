@@ -6,7 +6,8 @@ use std::time::Instant;
 use serde_json::{json, Value};
 
 use crate::analyze::analyze_frames;
-use crate::engine::render_song_frames;
+use crate::engine::{render_song_frames_with_options, RenderOptions};
+use crate::midi::export_song_midi;
 use crate::presets::{presets_json, render_sfx_frames};
 use crate::schema::{schema_json, validate_song, Song};
 use crate::wav::{read_wav, write_wav_stereo_16, SAMPLE_RATE};
@@ -54,7 +55,6 @@ pub fn handle_jsonrpc_request(req: &Value) -> Option<Value> {
     let method = req.get("method").and_then(|m| m.as_str()).unwrap_or("");
     let params = req.get("params").cloned().unwrap_or(Value::Null);
 
-    // Notifications (no id) do not receive a JSON-RPC response
     if id.is_none() || method.starts_with("notifications/") {
         return None;
     }
@@ -134,7 +134,7 @@ fn tool_definitions() -> Value {
     json!([
         {
             "name": "get_schema",
-            "description": "Return the compact AgentDAW song.json schema and syntax reference for AI agents.",
+            "description": "Return the complete AgentDAW v1.0.0 song.json schema and multi-genre authoring guide (SoundFont2 .sf2, physical modeling karplus_strong & modal_bell, 8-bit chiptune, time_signature, tempo_changes, humanize, vibrato/pitch_bend/legato, automation curves, guitar overdrive/cabinet, 3-band EQ, mixes, and MIDI export).",
             "inputSchema": {
                 "type": "object",
                 "properties": {},
@@ -143,7 +143,7 @@ fn tool_definitions() -> Value {
         },
         {
             "name": "list_presets",
-            "description": "List all built-in studio instrument and procedural SFX presets with descriptions and default filter settings.",
+            "description": "List all built-in studio instruments (electronic drums/basses/synths, karplus_strong plucked strings, modal_bell mallets/bells, authentic 8-bit chiptune, and soundfont .sf2 sampler) plus 9 procedural SFX presets.",
             "inputSchema": {
                 "type": "object",
                 "properties": {},
@@ -152,7 +152,7 @@ fn tool_definitions() -> Value {
         },
         {
             "name": "validate_song",
-            "description": "Validate a song JSON (either inline object/string via song_json or file path via song_path) before rendering.",
+            "description": "Validate a declarative song JSON (inline object/string via song_json or file path via song_path), checking time_signature, tempo_changes, presets, soundfont fallbacks, notes/chords, and mixes.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -163,16 +163,32 @@ fn tool_definitions() -> Value {
         },
         {
             "name": "render_song",
-            "description": "Render a declarative song JSON to studio 16-bit 44100 Hz stereo WAV(s), optionally exporting sample-synced adaptive mixes to stems_dir and returning mix analysis.",
+            "description": "Render any genre song JSON to 16-bit 44100 Hz stereo WAV(s) with true-peak brickwall limiting (0 clipping, 0 NaN). Supports SoundFont2 (--sf2), sample-synced stems/adaptive mixes (stems_dir / export_stems), optional Standard MIDI File export (export_midi), and mix telemetry analysis.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
                     "song_json": { "description": "Song JSON object or JSON string" },
                     "song_path": { "type": "string", "description": "Path to a song.json file on disk" },
                     "output_path": { "type": "string", "description": "Output WAV path for the full mix" },
-                    "stems_dir": { "type": "string", "description": "Directory to render sample-synced adaptive mixes (<dir>/<mix>.wav)" },
+                    "stems_dir": { "type": "string", "description": "Directory to render sample-synced adaptive mixes (or per-track stems if mixes is empty)" },
+                    "export_stems": { "type": "boolean", "description": "When true, export separate per-track WAV stems into stems_dir (or <output_dir>/stems)" },
+                    "export_midi": { "type": "string", "description": "Optional output path to also export Standard MIDI File (.mid Type 1)" },
+                    "sf2_path": { "type": "string", "description": "Optional fallback SoundFont (.sf2) file path for soundfont tracks" },
                     "analyze": { "type": "boolean", "description": "Include mix analysis JSON in result (default true)" }
                 }
+            }
+        },
+        {
+            "name": "export_midi",
+            "description": "Export a declarative song JSON directly to a Standard MIDI File (.mid Type 1, 480 PPQ) preserving time_signature, tempo_changes (ritardando/accelerando), tracks, GM programs, percussion channel 10, swing, and notes/chords.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "song_json": { "description": "Song JSON object or JSON string" },
+                    "song_path": { "type": "string", "description": "Path to a song.json file on disk" },
+                    "output_path": { "type": "string", "description": "Destination .mid file path" }
+                },
+                "required": ["output_path"]
             }
         },
         {
@@ -181,7 +197,7 @@ fn tool_definitions() -> Value {
             "inputSchema": {
                 "type": "object",
                 "properties": {
-                    "preset": { "type": "string", "description": "SFX preset name (e.g. explosion, tesla_zap, laser, mortar_launch, ui_click)" },
+                    "preset": { "type": "string", "description": "SFX preset name (explosion, laser, tesla_zap, mortar_launch, metal_impact, ui_click, coin_pickup, level_up, alarm_siren)" },
                     "output_path": { "type": "string", "description": "Destination WAV file path" },
                     "seed": { "type": "integer", "description": "Deterministic random seed (default 1)" },
                     "duration": { "type": "number", "description": "Optional duration override in seconds" },
@@ -192,7 +208,7 @@ fn tool_definitions() -> Value {
         },
         {
             "name": "analyze_wav",
-            "description": "Analyze an existing WAV file and return peak_db, rms_db, approx_lufs, clipping, loop_seam_click_db, low_mid_high_ratio, and stereo_width.",
+            "description": "Analyze an existing WAV file and return peak_db, true_peak_db, rms_db, approx_lufs, clipping, has_nan, loop_seam_click_db, low_mid_high_ratio, and stereo_width.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -231,26 +247,80 @@ fn dispatch_tool(name: &str, args: &Value) -> Result<Value, String> {
             let report = validate_song(&song);
             serde_json::to_value(report).map_err(|e| e.to_string())
         }
+        "export_midi" => {
+            let song = load_song_from_args(args)?;
+            let report = validate_song(&song);
+            if !report.valid {
+                return Err(format!(
+                    "Song validation failed: {}",
+                    report.errors.join("; ")
+                ));
+            }
+            let output_path = args
+                .get("output_path")
+                .and_then(|v| v.as_str())
+                .ok_or_else(|| "Missing required argument 'output_path'".to_string())?;
+            let notes = export_song_midi(&song, Path::new(output_path))?;
+            Ok(json!({
+                "status": "ok",
+                "path": output_path,
+                "notes_exported": notes,
+                "summary": report.summary
+            }))
+        }
         "render_song" => {
             let song = load_song_from_args(args)?;
             let report = validate_song(&song);
             if !report.valid {
-                return Err(format!("Song validation failed: {}", report.errors.join("; ")));
+                return Err(format!(
+                    "Song validation failed: {}",
+                    report.errors.join("; ")
+                ));
             }
 
             let out_path = args.get("output_path").and_then(|v| v.as_str());
-            let stems_dir = args.get("stems_dir").and_then(|v| v.as_str());
+            let export_stems = args
+                .get("export_stems")
+                .and_then(|v| v.as_bool())
+                .unwrap_or(false);
+            let stems_dir_opt: Option<PathBuf> = args
+                .get("stems_dir")
+                .and_then(|v| v.as_str())
+                .map(PathBuf::from)
+                .or_else(|| {
+                    if export_stems {
+                        out_path.map(|op| {
+                            Path::new(op)
+                                .parent()
+                                .unwrap_or_else(|| Path::new("."))
+                                .join("stems")
+                        })
+                    } else {
+                        None
+                    }
+                });
+            let midi_path = args.get("export_midi").and_then(|v| v.as_str());
+            let sf2_override = args
+                .get("sf2_path")
+                .and_then(|v| v.as_str())
+                .map(|s| s.to_string());
             let do_analyze = args.get("analyze").and_then(|v| v.as_bool()).unwrap_or(true);
 
-            if out_path.is_none() && stems_dir.is_none() {
-                return Err("Provide at least 'output_path' or 'stems_dir'".to_string());
+            if out_path.is_none() && stems_dir_opt.is_none() && midi_path.is_none() {
+                return Err(
+                    "Provide at least 'output_path', 'stems_dir'/'export_stems', or 'export_midi'"
+                        .to_string(),
+                );
             }
 
+            let opts = RenderOptions { sf2_override };
             let t0 = Instant::now();
             let mut outputs: BTreeMap<String, Value> = BTreeMap::new();
+            let mut all_warnings: Vec<String> = Vec::new();
 
             if let Some(op) = out_path {
-                let frames = render_song_frames(&song, None)?;
+                let (frames, warns) = render_song_frames_with_options(&song, None, &opts)?;
+                all_warnings.extend(warns);
                 write_wav_stereo_16(Path::new(op), &frames, SAMPLE_RATE)?;
                 let mut entry = json!({ "path": op, "samples": frames.len() });
                 if do_analyze {
@@ -260,14 +330,20 @@ fn dispatch_tool(name: &str, args: &Value) -> Result<Value, String> {
                 outputs.insert("master".to_string(), entry);
             }
 
-            if let Some(dir) = stems_dir {
-                let dir_path = PathBuf::from(dir);
-                std::fs::create_dir_all(&dir_path)
-                    .map_err(|e| format!("Failed to create stems_dir '{}': {}", dir, e))?;
+            if let Some(dir_path) = stems_dir_opt {
+                std::fs::create_dir_all(&dir_path).map_err(|e| {
+                    format!(
+                        "Failed to create stems_dir '{}': {}",
+                        dir_path.display(),
+                        e
+                    )
+                })?;
 
-                if !song.mixes.is_empty() {
+                if !song.mixes.is_empty() && !export_stems {
                     for (mix_name, tracks) in &song.mixes {
-                        let frames = render_song_frames(&song, Some(tracks))?;
+                        let (frames, warns) =
+                            render_song_frames_with_options(&song, Some(tracks), &opts)?;
+                        all_warnings.extend(warns);
                         let p = dir_path.join(format!("{}.wav", mix_name));
                         write_wav_stereo_16(&p, &frames, SAMPLE_RATE)?;
                         let mut entry = json!({
@@ -288,7 +364,9 @@ fn dispatch_tool(name: &str, args: &Value) -> Result<Value, String> {
                             continue;
                         }
                         let only = vec![t.name.clone()];
-                        let frames = render_song_frames(&song, Some(&only))?;
+                        let (frames, warns) =
+                            render_song_frames_with_options(&song, Some(&only), &opts)?;
+                        all_warnings.extend(warns);
                         let p = dir_path.join(format!("{}.wav", t.name));
                         write_wav_stereo_16(&p, &frames, SAMPLE_RATE)?;
                         let mut entry = json!({
@@ -305,12 +383,27 @@ fn dispatch_tool(name: &str, args: &Value) -> Result<Value, String> {
                 }
             }
 
+            if let Some(mp) = midi_path {
+                let notes = export_song_midi(&song, Path::new(mp))?;
+                outputs.insert(
+                    "midi".to_string(),
+                    json!({ "path": mp, "notes_exported": notes }),
+                );
+            }
+
+            all_warnings.sort();
+            all_warnings.dedup();
+
             let elapsed_ms = t0.elapsed().as_secs_f64() * 1000.0;
-            Ok(json!({
+            let mut resp = json!({
                 "status": "ok",
                 "render_time_ms": (elapsed_ms * 100.0).round() / 100.0,
                 "outputs": outputs
-            }))
+            });
+            if !all_warnings.is_empty() {
+                resp["warnings"] = json!(all_warnings);
+            }
+            Ok(resp)
         }
         "render_sfx" => {
             let preset = args
@@ -373,6 +466,7 @@ mod tests {
         }))
         .unwrap();
         assert_eq!(init["result"]["serverInfo"]["name"], "agentdaw");
+        assert_eq!(init["result"]["serverInfo"]["version"], "1.0.0");
 
         let list = handle_jsonrpc_request(&json!({
             "jsonrpc": "2.0",
@@ -381,7 +475,7 @@ mod tests {
         }))
         .unwrap();
         let tools = list["result"]["tools"].as_array().unwrap();
-        assert_eq!(tools.len(), 6);
+        assert_eq!(tools.len(), 7);
 
         let call = handle_jsonrpc_request(&json!({
             "jsonrpc": "2.0",
@@ -393,6 +487,10 @@ mod tests {
         assert_eq!(call["result"]["isError"], false);
         let text = call["result"]["content"][0]["text"].as_str().unwrap();
         assert!(text.contains("diesel_fm_bass"));
+        assert!(text.contains("karplus_strong"));
+        assert!(text.contains("modal_bell"));
+        assert!(text.contains("chiptune"));
+        assert!(text.contains("soundfont"));
         assert!(text.contains("tesla_zap"));
     }
 }

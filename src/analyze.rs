@@ -1,6 +1,7 @@
 use serde::Serialize;
 
 use crate::dsp::filter::{FilterMode, SvfMono};
+use crate::dsp::fx::catmull_rom_true_peak;
 use crate::dsp::lin_to_db;
 
 #[derive(Debug, Clone, Serialize)]
@@ -16,9 +17,11 @@ pub struct MixAnalysis {
     pub sample_rate: u32,
     pub samples: usize,
     pub peak_db: f64,
+    pub true_peak_db: f64,
     pub rms_db: f64,
     pub approx_lufs: f64,
     pub clipping: bool,
+    pub has_nan: bool,
     pub loop_seam_click_db: f64,
     pub low_mid_high_ratio: BandRatio,
     pub stereo_width: f64,
@@ -58,10 +61,8 @@ impl Biquad {
     }
 }
 
-/// Construct BS.1770 K-weighting pre-filters (high-shelf +4dB @ 1681Hz + HP @ 38Hz) for sample rate.
 fn k_weight_filters(sr: u32) -> (Biquad, Biquad) {
     let fs = sr as f64;
-    // Stage 1: High-shelf (+4 dB @ 1681.97 Hz, Q = 0.707175)
     let db = 3.999843853973347_f64;
     let f0 = 1681.974450955533_f64;
     let q = 0.7071752369554196_f64;
@@ -77,7 +78,6 @@ fn k_weight_filters(sr: u32) -> (Biquad, Biquad) {
         (1.0 - k / q + k * k) / a0,
     );
 
-    // Stage 2: High-pass (38.135 Hz, Q = 0.500327)
     let f_hp = 38.13547087602444_f64;
     let q_hp = 0.5003270373238773_f64;
     let kh = (std::f64::consts::PI * f_hp / fs).tan();
@@ -112,9 +112,11 @@ pub fn analyze_frames(frames: &[[f32; 2]], sample_rate: u32) -> MixAnalysis {
             sample_rate,
             samples: 0,
             peak_db: -120.0,
+            true_peak_db: -120.0,
             rms_db: -120.0,
             approx_lufs: -120.0,
             clipping: false,
+            has_nan: false,
             loop_seam_click_db: -120.0,
             low_mid_high_ratio: BandRatio {
                 low: 0.0,
@@ -127,6 +129,8 @@ pub fn analyze_frames(frames: &[[f32; 2]], sample_rate: u32) -> MixAnalysis {
 
     let srf = sample_rate as f32;
     let mut peak: f32 = 0.0;
+    let mut true_peak: f32 = 0.0;
+    let mut has_nan = false;
     let mut sum_sq: f64 = 0.0;
     let mut mid_sq: f64 = 0.0;
     let mut side_sq: f64 = 0.0;
@@ -135,7 +139,6 @@ pub fn analyze_frames(frames: &[[f32; 2]], sample_rate: u32) -> MixAnalysis {
     let (mut shelf_l, mut hp_l) = k_weight_filters(sample_rate);
     let (mut shelf_r, mut hp_r) = k_weight_filters(sample_rate);
 
-    // 3-band SVF crossover on mono sum (Low < 250 Hz, Mid 250..4000 Hz, High > 4000 Hz)
     let mut xover_low = SvfMono::new(srf);
     xover_low.set_params(250.0, 0.0);
     let mut xover_high = SvfMono::new(srf);
@@ -145,7 +148,14 @@ pub fn analyze_frames(frames: &[[f32; 2]], sample_rate: u32) -> MixAnalysis {
     let mut e_mid: f64 = 0.0;
     let mut e_high: f64 = 0.0;
 
-    for &[l, r] in frames {
+    for i in 0..n {
+        let [l_raw, r_raw] = frames[i];
+        if !l_raw.is_finite() || !r_raw.is_finite() {
+            has_nan = true;
+        }
+        let l = if l_raw.is_finite() { l_raw } else { 0.0 };
+        let r = if r_raw.is_finite() { r_raw } else { 0.0 };
+
         let al = l.abs();
         let ar = r.abs();
         if al > peak {
@@ -154,6 +164,25 @@ pub fn analyze_frames(frames: &[[f32; 2]], sample_rate: u32) -> MixAnalysis {
         if ar > peak {
             peak = ar;
         }
+
+        if i >= 3 {
+            let tpl = catmull_rom_true_peak(
+                frames[i - 3][0],
+                frames[i - 2][0],
+                frames[i - 1][0],
+                l,
+            );
+            let tpr = catmull_rom_true_peak(
+                frames[i - 3][1],
+                frames[i - 2][1],
+                frames[i - 1][1],
+                r,
+            );
+            true_peak = true_peak.max(tpl).max(tpr);
+        } else {
+            true_peak = true_peak.max(al).max(ar);
+        }
+
         let ld = l as f64;
         let rd = r as f64;
         sum_sq += 0.5 * (ld * ld + rd * rd);
@@ -165,7 +194,6 @@ pub fn analyze_frames(frames: &[[f32; 2]], sample_rate: u32) -> MixAnalysis {
 
         let kl = hp_l.process(shelf_l.process(ld));
         let kr = hp_r.process(shelf_r.process(rd));
-        // Stereo channel weighting in BS.1770: sum of L^2 + R^2
         k_sq += kl * kl + kr * kr;
 
         let mono = 0.5 * (l + r);
@@ -181,6 +209,7 @@ pub fn analyze_frames(frames: &[[f32; 2]], sample_rate: u32) -> MixAnalysis {
     let nf = n as f64;
     let rms = (sum_sq / nf).sqrt() as f32;
     let peak_db = lin_to_db(peak);
+    let true_peak_db = lin_to_db(true_peak);
     let rms_db = lin_to_db(rms);
 
     let mean_k = k_sq / nf;
@@ -190,10 +219,8 @@ pub fn analyze_frames(frames: &[[f32; 2]], sample_rate: u32) -> MixAnalysis {
         -120.0
     };
 
-    // Flag clipping if sample reaches >= 0.995 (-0.04 dBFS)
-    let clipping = peak >= 0.995;
+    let clipping = peak >= 0.995 || true_peak >= 1.001;
 
-    // Loop seam click detector: compares actual seam jump (x[0] - x[N-1]) against expected local slope
     let loop_seam_click_db = if n >= 4 {
         let seam_err = |ch: usize| -> f32 {
             let x_prev2 = frames[n - 2][ch];
@@ -229,9 +256,11 @@ pub fn analyze_frames(frames: &[[f32; 2]], sample_rate: u32) -> MixAnalysis {
         sample_rate,
         samples: n,
         peak_db: round2(peak_db),
+        true_peak_db: round2(true_peak_db),
         rms_db: round2(rms_db),
         approx_lufs: round2(approx_lufs),
         clipping,
+        has_nan,
         loop_seam_click_db: round2(loop_seam_click_db),
         low_mid_high_ratio: BandRatio {
             low: round3(low_ratio),
@@ -250,7 +279,7 @@ mod tests {
     #[test]
     fn seam_click_detects_discontinuity_vs_smooth_loop() {
         let sr = 44100u32;
-        let n = 4410; // exact 10 cycles of 100 Hz
+        let n = 4410;
         let smooth: Vec<[f32; 2]> = (0..n)
             .map(|i| {
                 let s = (TAU * 100.0 * (i as f32) / (sr as f32)).sin() * 0.5;
@@ -258,6 +287,7 @@ mod tests {
             })
             .collect();
         let a_smooth = analyze_frames(&smooth, sr);
+        assert!(!a_smooth.has_nan);
         assert!(
             a_smooth.loop_seam_click_db < -60.0,
             "Expected smooth seam < -60 dB, got {}",
@@ -265,7 +295,7 @@ mod tests {
         );
 
         let mut clicky = smooth;
-        clicky[0] = [0.6, 0.6]; // sharp step click
+        clicky[0] = [0.6, 0.6];
         let a_clicky = analyze_frames(&clicky, sr);
         assert!(
             a_clicky.loop_seam_click_db > -15.0,
