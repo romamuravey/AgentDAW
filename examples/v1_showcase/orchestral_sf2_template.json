@@ -1,0 +1,122 @@
+{
+  "title": "Royal Overture — SoundFont2 (.sf2) Orchestral Template",
+  "bpm": 96,
+  "bars": 4,
+  "time_signature": "3/4",
+  "key": "D minor",
+  "tempo_changes": [
+    { "bar": 3.0, "bpm": 84.0, "curve": "ritardando", "duration_bars": 1.0 }
+  ],
+  "humanize": {
+    "timing_ms": 11.0,
+    "velocity_jitter": 0.12,
+    "seed": 777
+  },
+  "loop_seamless": false,
+  "master": {
+    "reverb_room": 0.86,
+    "reverb_damp": 0.36,
+    "reverb_wet": 0.85,
+    "fade_out_sec": 0.5,
+    "glue_comp": true,
+    "limiter_ceiling_db": -1.0
+  },
+  "tracks": [
+    {
+      "name": "solo_violin",
+      "preset": "soundfont",
+      "sf2": "",
+      "bank": 0,
+      "program": 40,
+      "fallback_synth": "dark_strings",
+      "volume": { "from": 0.65, "to": 0.95, "curve": "crescendo" },
+      "pan": -0.25,
+      "reverb_send": 0.65,
+      "vibrato": { "rate_hz": 5.5, "depth_cents": 20.0, "delay_sec": 0.12 },
+      "notes": [
+        "D5:6", "F5:2", "A5:4",
+        "G5:6", "E5:6",
+        "F5:4", "D5:4", "Bb4:4",
+        "A4:8", "-:4"
+      ]
+    },
+    {
+      "name": "cello_section",
+      "preset": "soundfont",
+      "sf2": "",
+      "bank": 0,
+      "program": 42,
+      "fallback_synth": "dark_strings",
+      "volume": 0.78,
+      "pan": 0.30,
+      "reverb_send": 0.58,
+      "notes": [
+        "D3:12", "C3:12", "Bb2:12", "A2:12"
+      ]
+    },
+    {
+      "name": "french_horn",
+      "preset": "soundfont",
+      "sf2": "",
+      "bank": 0,
+      "program": 60,
+      "fallback_synth": "diesel_brass",
+      "volume": 0.62,
+      "pan": 0.15,
+      "reverb_send": 0.62,
+      "cutoff_hz": 1800,
+      "notes": [
+        "A3:6", "D4:6",
+        "C4:6", "G3:6",
+        "Bb3:6", "F3:6",
+        "A3:12"
+      ]
+    },
+    {
+      "name": "concert_harp",
+      "preset": "soundfont",
+      "sf2": "",
+      "bank": 0,
+      "program": 46,
+      "fallback_synth": "karplus_strong",
+      "damping": 0.15,
+      "brightness": 0.72,
+      "pluck_pos": 0.42,
+      "volume": 0.72,
+      "pan": -0.45,
+      "reverb_send": 0.60,
+      "chords": ["Dm:12", "C:12", "Bb:12", "A7:12"],
+      "arp": "up16"
+    },
+    {
+      "name": "timpani_perc",
+      "preset": "soundfont",
+      "sf2": "",
+      "bank": 0,
+      "program": 47,
+      "fallback_synth": "tom",
+      "volume": 0.70,
+      "pan": 0.0,
+      "reverb_send": 0.55,
+      "notes": [
+        "D2:4", "-:8",
+        "C2:4", "-:8",
+        "Bb1:4", "-:8",
+        "A1:4", "-:4", "A1:4"
+      ]
+    },
+    {
+      "name": "orchestral_perc_kit",
+      "preset": "soundfont",
+      "sf2": "",
+      "drum_kit": true,
+      "channel": 10,
+      "program": 0,
+      "fallback_synth": "metallic_perc",
+      "volume": 0.40,
+      "pan": -0.15,
+      "reverb_send": 0.65,
+      "steps": "x----------- | ------------ | x----------- | x-------o---"
+    }
+  ]
+}

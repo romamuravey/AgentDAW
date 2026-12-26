@@ -1,0 +1,106 @@
+{
+  "title": "Rainy Rooftop — Lo-Fi Jazz",
+  "bpm": 84,
+  "bars": 8,
+  "time_signature": "4/4",
+  "key": "C major / D Dorian",
+  "swing": 0.22,
+  "humanize": {
+    "timing_ms": 14.0,
+    "velocity_jitter": 0.14,
+    "seed": 42
+  },
+  "loop_seamless": true,
+  "master": {
+    "reverb_room": 0.62,
+    "reverb_damp": 0.68,
+    "reverb_wet": 0.64,
+    "delay_feedback": 0.30,
+    "delay_sixteenths": 3.0,
+    "eq": { "low_db": 1.8, "mid_db": 0.6, "high_db": -2.2, "mid_hz": 900.0 },
+    "glue_comp": true,
+    "limiter_ceiling_db": -1.0
+  },
+  "tracks": [
+    {
+      "name": "lofi_kick",
+      "preset": "soft_kick",
+      "volume": 0.92,
+      "cutoff_hz": 950,
+      "steps": "x---------x----- | x------o--x-----"
+    },
+    {
+      "name": "lofi_snare",
+      "preset": "industrial_snare",
+      "volume": 0.56,
+      "cutoff_hz": 2300,
+      "reverb_send": 0.30,
+      "steps": "----x-------x--- | ----x-------x--."
+    },
+    {
+      "name": "lofi_hat",
+      "preset": "crisp_hat",
+      "volume": 0.36,
+      "pan": 0.26,
+      "cutoff_hz": 6800,
+      "steps": "o-o-o-o-o-o-o-o-"
+    },
+    {
+      "name": "upright_bass",
+      "preset": "karplus_strong",
+      "damping": 0.44,
+      "brightness": 0.32,
+      "pluck_pos": 0.46,
+      "volume": 0.96,
+      "pan": 0.0,
+      "sidechain": 0.45,
+      "eq": { "low_db": 2.5, "mid_db": -1.0, "high_db": -4.0 },
+      "notes": [
+        "D2:6", "F2:2", "A2:4", "C3:4",
+        "G2:6", "B2:2", "D3:4", "F2:4",
+        "C2:6", "E2:2", "G2:4", "B2:4",
+        "A2:6", "G2:2", "E2:4", "C#2:4",
+        "D2:6", "A2:2", "C3:4", "A2:4",
+        "G2:6", "D2:2", "F2:4", "B2:4",
+        "C2:6", "G2:2", "A2:4", "G2:4",
+        "A2:6", "E2:2", "G2:4", "E2:4"
+      ]
+    },
+    {
+      "name": "rhodes_chords",
+      "preset": "warm_pad",
+      "volume": 0.68,
+      "pan": -0.18,
+      "sidechain": 0.42,
+      "reverb_send": 0.48,
+      "cutoff_hz": [900, 1450, 980],
+      "resonance": 0.14,
+      "chords": [
+        "Dm9:16", "G9:16", "Cmaj9:16", "A7:16",
+        "Dm9:16", "G9:16", "Cmaj9:16", "A7:16"
+      ],
+      "arp": "none"
+    },
+    {
+      "name": "vibraphone",
+      "preset": "modal_bell",
+      "modal_style": "vibraphone",
+      "damping": 0.26,
+      "brightness": 0.64,
+      "volume": 0.70,
+      "pan": 0.28,
+      "reverb_send": 0.52,
+      "delay_send": 0.34,
+      "notes": [
+        "-:4", "A4:4", "C5:2", "E5:6",
+        "D5:4", "B4:4", "A4:4", "F4:4",
+        "E4:6", "G4:2", "B4:4", "D5:4",
+        "C#5:4", "A4:4", "G4:4", "-:4",
+        "F5:4", "E5:4", "C5:2", "A4:6",
+        "B4:4", "D5:4", "F5:4", "D5:4",
+        "E5:6", "D5:2", "C5:4", "G4:4",
+        "A4:6", "G4:2", "E4:4", "-:4"
+      ]
+    }
+  ]
+}

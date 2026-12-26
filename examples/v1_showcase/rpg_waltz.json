@@ -1,0 +1,112 @@
+{
+  "title": "Moonlit Tavern — RPG Waltz",
+  "bpm": 108,
+  "bars": 8,
+  "time_signature": "3/4",
+  "key": "A minor",
+  "tempo_changes": [
+    { "bar": 6.0, "bpm": 92.0, "curve": "ritardando", "duration_bars": 2.0 }
+  ],
+  "humanize": {
+    "timing_ms": 9.0,
+    "velocity_jitter": 0.10,
+    "seed": 101
+  },
+  "loop_seamless": false,
+  "master": {
+    "reverb_room": 0.84,
+    "reverb_damp": 0.38,
+    "reverb_wet": 0.88,
+    "delay_feedback": 0.25,
+    "delay_sixteenths": 3.0,
+    "eq": { "low_db": 0.5, "mid_db": 0.5, "high_db": 1.2, "mid_hz": 1200.0 },
+    "fade_in_sec": 0.08,
+    "fade_out_sec": 0.65,
+    "glue_comp": true,
+    "limiter_ceiling_db": -1.0
+  },
+  "tracks": [
+    {
+      "name": "concert_harp",
+      "preset": "karplus_strong",
+      "damping": 0.14,
+      "brightness": 0.74,
+      "pluck_pos": 0.42,
+      "volume": { "from": 0.68, "to": 0.92, "curve": "crescendo" },
+      "pan": -0.35,
+      "reverb_send": 0.62,
+      "chords": [
+        "Am:12", "F:12", "Dm:12", "E7:12",
+        "Am:12", "G:12", "F:12", "E7:12"
+      ],
+      "arp": "up16"
+    },
+    {
+      "name": "acoustic_bass",
+      "preset": "karplus_strong",
+      "damping": 0.26,
+      "brightness": 0.42,
+      "pluck_pos": 0.48,
+      "volume": 0.82,
+      "pan": 0.0,
+      "reverb_send": 0.28,
+      "notes": [
+        "A2:12", "F2:12", "D2:12", "E2:12",
+        "A2:12", "G2:12", "F2:12", "E2:12"
+      ]
+    },
+    {
+      "name": "strings_pad",
+      "preset": "dark_strings",
+      "volume": { "from": 0.42, "to": 0.62, "curve": "smooth" },
+      "pan": 0.15,
+      "reverb_send": 0.68,
+      "cutoff_hz": [1400, 2400, 1600],
+      "chords": [
+        "Am:12", "F:12", "Dm:12", "E7:12",
+        "Am:12", "G:12", "F:12", "E7:12"
+      ],
+      "arp": "none"
+    },
+    {
+      "name": "flute_melody",
+      "preset": "warm_pad",
+      "volume": 0.78,
+      "pan": 0.12,
+      "reverb_send": 0.58,
+      "delay_send": 0.22,
+      "cutoff_hz": 2800,
+      "resonance": 0.12,
+      "legato": true,
+      "glide_ms": 42.0,
+      "vibrato": { "rate_hz": 5.4, "depth_cents": 18.0, "delay_sec": 0.14 },
+      "notes": [
+        "E5:6", "C5:2", "D5:4",
+        "C5:6", "A4:6",
+        "D5:6", "F5:2", "E5:4",
+        "B4:8", "G#4:4",
+        "A4:6", "C5:2", "E5:4",
+        "D5:6", "B4:6",
+        "C5:4", "A4:4", "F4:4",
+        "E4:8", "-:4"
+      ]
+    },
+    {
+      "name": "celesta_bells",
+      "preset": "modal_bell",
+      "modal_style": "bell",
+      "damping": 0.24,
+      "brightness": 0.82,
+      "volume": 0.56,
+      "pan": 0.45,
+      "reverb_send": 0.70,
+      "delay_send": 0.28,
+      "notes": [
+        "A5:4", "-:8", "F5:4", "-:8",
+        "D5:4", "-:8", "E5:4", "G#5:4", "B5:4",
+        "A5:4", "-:8", "G5:4", "-:8",
+        "F5:4", "C5:4", "A5:4", "E5:12"
+      ]
+    }
+  ]
+}
