@@ -1,0 +1,166 @@
+{
+  "title": "Pocket Factory — Clockwork Foundry (Menu & Skill Tree)",
+  "bpm": 100,
+  "bars": 16,
+  "key": "A minor",
+  "swing": 0.08,
+  "loop_seamless": true,
+  "master": {
+    "reverb_room": 0.78,
+    "reverb_damp": 0.52,
+    "delay_feedback": 0.38,
+    "delay_sixteenths": 3.0,
+    "glue_comp": true,
+    "limiter_ceiling_db": -1.5
+  },
+  "sections": [
+    {
+      "name": "intro_gears",
+      "bars": 8,
+      "tracks": ["soft_heart", "gear_hat", "clock_anvil", "sub_pulse", "warm_pad", "bell_motif", "soft_arp"]
+    },
+    {
+      "name": "foundry_bloom",
+      "bars": 8,
+      "tracks": ["soft_heart", "gear_hat", "clock_anvil", "sub_pulse", "warm_pad", "dark_strings", "bell_motif", "soft_arp"]
+    }
+  ],
+  "tracks": [
+    {
+      "name": "soft_heart",
+      "preset": "soft_kick",
+      "volume": 0.48,
+      "pan": 0.0,
+      "cutoff_hz": 950,
+      "steps": "x-------o------- | x-------.---o---"
+    },
+    {
+      "name": "gear_hat",
+      "preset": "crisp_hat",
+      "volume": 0.32,
+      "pan": 0.30,
+      "cutoff_hz": 7800,
+      "reverb_send": 0.28,
+      "steps": "--.-o---..--o--- | --.-o---.---o-.-"
+    },
+    {
+      "name": "clock_anvil",
+      "preset": "metallic_perc",
+      "volume": 0.36,
+      "pan": -0.44,
+      "octave": 1,
+      "cutoff_hz": 5200,
+      "reverb_send": 0.55,
+      "delay_send": 0.45,
+      "steps": "----.-------o--- | --------.-----.-"
+    },
+    {
+      "name": "sub_pulse",
+      "preset": "reese_bass",
+      "volume": 0.50,
+      "pan": 0.0,
+      "sidechain": 0.35,
+      "drive": 0.10,
+      "cutoff_hz": [440, 740, 520, 820, 460],
+      "resonance": 0.20,
+      "notes": [
+        "A1:12", "E2:4",
+        "F1:12", "C2:4",
+        "D2:12", "A1:4",
+        "E1:10", "G1:6",
+        "A1:12", "G1:4",
+        "F1:12", "E1:4",
+        "D2:8", "F2:4", "E2:4",
+        "E1:12", "B1:4",
+        "A1:12", "E2:4",
+        "C2:12", "G1:4",
+        "F1:12", "C2:4",
+        "D2:10", "E2:6",
+        "A1:12", "G1:4",
+        "F1:12", "A1:4",
+        "D2:8", "C2:4", "B1:4",
+        "E1:12", "G#1:4"
+      ]
+    },
+    {
+      "name": "warm_pad",
+      "preset": "warm_pad",
+      "volume": 0.60,
+      "pan": 0.0,
+      "sidechain": 0.22,
+      "reverb_send": 0.68,
+      "cutoff_hz": [950, 1750, 1200, 1950, 980],
+      "resonance": 0.14,
+      "chords": [
+        "Am9:16", "Fmaj7:16", "Dm9:16", "Em7:16",
+        "Am9:16", "Fmaj7:16", "Dm9:16", "E7:16",
+        "Am9:16", "Cmaj7:16", "Fmaj7:16", "Dm9:16",
+        "Am9:16", "Fmaj7:16", "Dm9:16", "Em7:16"
+      ],
+      "arp": "none"
+    },
+    {
+      "name": "dark_strings",
+      "preset": "dark_strings",
+      "volume": 0.44,
+      "pan": -0.18,
+      "sidechain": 0.20,
+      "reverb_send": 0.72,
+      "cutoff_hz": [1250, 2100, 1350],
+      "resonance": 0.14,
+      "chords": [
+        "Am:16", "C:16", "F:16", "Dm:16",
+        "Am:16", "F:16", "Dm:16", "Em:16",
+        "Am:16", "C:16", "F:16", "Dm:16",
+        "Am:16", "F:16", "Dm:16", "Em:16"
+      ],
+      "arp": "none"
+    },
+    {
+      "name": "soft_arp",
+      "preset": "cyber_arp",
+      "volume": 0.44,
+      "pan": -0.36,
+      "octave": 0,
+      "sidechain": 0.25,
+      "reverb_send": 0.52,
+      "delay_send": 0.48,
+      "cutoff_hz": [1250, 2400, 1450, 2600, 1300],
+      "resonance": 0.28,
+      "chords": [
+        "Am:16", "F:16", "Dm:16", "Em:16",
+        "Am:16", "F:16", "Dm:16", "E7:16",
+        "Am:16", "C:16", "F:16", "Dm:16",
+        "Am:16", "F:16", "Dm:16", "Em:16"
+      ],
+      "arp": "pulse8"
+    },
+    {
+      "name": "bell_motif",
+      "preset": "plucked_bell",
+      "volume": 0.54,
+      "pan": 0.38,
+      "reverb_send": 0.62,
+      "delay_send": 0.54,
+      "cutoff_hz": [3800, 5800, 4000],
+      "notes": [
+        "E4:4:0.75", "-:4", "C4:4:0.65", "B3:4:0.6",
+        "A3:6:0.7", "-:6", "C4:4:0.6",
+        "D4:4:0.75", "-:4", "F4:4:0.7", "E4:4:0.65",
+        "B3:8:0.65", "-:8",
+        "E4:4:0.75", "-:4", "G4:4:0.7", "E4:4:0.65",
+        "C4:6:0.7", "-:6", "A3:4:0.6",
+        "D4:4:0.75", "E4:4:0.65", "F4:4:0.7", "D4:4:0.6",
+        "E4:6:0.7", "-:10",
+        "A4:4:0.75", "-:4", "E4:4:0.65", "C4:4:0.6",
+        "G4:6:0.75", "-:6", "E4:4:0.65",
+        "F4:4:0.75", "-:4", "C4:4:0.65", "A3:4:0.6",
+        "D4:6:0.7", "E4:4:0.65", "F4:6:0.7",
+        "E4:4:0.75", "-:4", "C4:4:0.65", "B3:4:0.6",
+        "A3:6:0.7", "-:6", "C4:4:0.65",
+        "D4:4:0.7", "F4:4:0.7", "E4:4:0.65", "C4:4:0.6",
+        "B3:8:0.65", "-:8"
+      ]
+    }
+  ]
+}

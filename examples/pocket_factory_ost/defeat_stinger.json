@@ -1,0 +1,90 @@
+{
+  "title": "Pocket Factory — Defeat Powerdown",
+  "bpm": 100,
+  "bars": 2,
+  "key": "D minor",
+  "swing": 0.0,
+  "loop_seamless": false,
+  "master": {
+    "reverb_room": 0.82,
+    "reverb_damp": 0.56,
+    "delay_feedback": 0.30,
+    "delay_sixteenths": 4.0,
+    "glue_comp": true,
+    "limiter_ceiling_db": -1.5
+  },
+  "tracks": [
+    {
+      "name": "thud_stop",
+      "preset": "soft_kick",
+      "volume": 0.88,
+      "pan": 0.0,
+      "cutoff_hz": [950, 260],
+      "steps": "x-------o------- | .---------------"
+    },
+    {
+      "name": "metal_clunk",
+      "preset": "metallic_perc",
+      "volume": 0.56,
+      "pan": -0.22,
+      "octave": -1,
+      "drive": 0.20,
+      "reverb_send": 0.60,
+      "cutoff_hz": [2400, 500],
+      "steps": "x-----.--------- | ----------------"
+    },
+    {
+      "name": "powerdown_bass",
+      "preset": "reese_bass",
+      "volume": 0.78,
+      "pan": 0.0,
+      "drive": 0.22,
+      "reverb_send": 0.38,
+      "cutoff_hz": [1300, 620, 220],
+      "resonance": 0.32,
+      "notes": [
+        "D2:4", "C2:4", "Bb1:4", "A1:4",
+        "D1:12", "-:4"
+      ]
+    },
+    {
+      "name": "dying_brass",
+      "preset": "diesel_brass",
+      "volume": 0.78,
+      "pan": 0.14,
+      "drive": 0.20,
+      "reverb_send": 0.56,
+      "cutoff_hz": [2100, 950, 340],
+      "chords": [
+        "Dm:4", "C:4", "Bb:4", "A7:4",
+        "Dm:10", "-:6"
+      ],
+      "arp": "none"
+    },
+    {
+      "name": "mourn_strings",
+      "preset": "dark_strings",
+      "volume": 0.74,
+      "pan": -0.22,
+      "reverb_send": 0.72,
+      "cutoff_hz": [2400, 1100, 400],
+      "notes": [
+        "F4:4", "E4:4", "D4:4", "C#4:4",
+        "D4:10", "-:6"
+      ]
+    },
+    {
+      "name": "fading_bell",
+      "preset": "plucked_bell",
+      "volume": 0.54,
+      "pan": 0.34,
+      "reverb_send": 0.68,
+      "delay_send": 0.44,
+      "cutoff_hz": [3600, 1100],
+      "notes": [
+        "A4:4", "G4:4", "F4:4", "E4:4",
+        "D4:8", "-:8"
+      ]
+    }
+  ]
+}

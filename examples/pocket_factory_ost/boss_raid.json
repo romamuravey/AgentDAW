@@ -1,0 +1,286 @@
+{
+  "title": "Pocket Factory — Iron Dreadnought (Boss Raid Adaptive)",
+  "bpm": 134,
+  "bars": 16,
+  "key": "C minor",
+  "swing": 0.04,
+  "loop_seamless": true,
+  "master": {
+    "reverb_room": 0.64,
+    "reverb_damp": 0.44,
+    "delay_feedback": 0.34,
+    "delay_sixteenths": 3.0,
+    "glue_comp": true,
+    "limiter_ceiling_db": -1.0
+  },
+  "tracks": [
+    {
+      "name": "kick_omen",
+      "preset": "soft_kick",
+      "volume": 0.84,
+      "pan": 0.0,
+      "drive": 0.14,
+      "cutoff_hz": 1200,
+      "steps": "x-------x---o--- | x-------x---o-.-"
+    },
+    {
+      "name": "kick_boss",
+      "preset": "punchy_kick",
+      "volume": 1.12,
+      "pan": 0.0,
+      "drive": 0.18,
+      "steps": "x---x---x---x--- | x---x---x---x-o- | x---x---x---x--- | x---x---x-o-x-x-"
+    },
+    {
+      "name": "snare_boss",
+      "preset": "industrial_snare",
+      "volume": 0.94,
+      "pan": 0.0,
+      "drive": 0.28,
+      "reverb_send": 0.28,
+      "steps": "----x-------x--- | ----x-------x--o | ----x-------x--- | ----x----o--x-xx"
+    },
+    {
+      "name": "clap_boss",
+      "preset": "clap",
+      "volume": 0.48,
+      "pan": 0.12,
+      "reverb_send": 0.34,
+      "steps": "----x-------x--- | ----x-------x---"
+    },
+    {
+      "name": "hat_boss",
+      "preset": "crisp_hat",
+      "volume": 0.56,
+      "pan": 0.24,
+      "steps": "x.o.x.o.x.o.x.xx | x.o.x.o.x.o.xxox"
+    },
+    {
+      "name": "open_hat_boss",
+      "preset": "open_hat",
+      "volume": 0.44,
+      "pan": -0.26,
+      "reverb_send": 0.22,
+      "steps": "--o---o---o---o-"
+    },
+    {
+      "name": "anvil_boss",
+      "preset": "metallic_perc",
+      "volume": 0.60,
+      "pan": -0.36,
+      "octave": 0,
+      "drive": 0.16,
+      "reverb_send": 0.40,
+      "delay_send": 0.32,
+      "steps": "--o---.---o---x- | --o---.--.o---x-"
+    },
+    {
+      "name": "toms_boss",
+      "preset": "tom",
+      "volume": 0.66,
+      "pan": 0.28,
+      "drive": 0.15,
+      "reverb_send": 0.26,
+      "steps": "---------------- | ---------------- | ---------------- | ----------o-o-xx"
+    },
+    {
+      "name": "sub_dread",
+      "preset": "sub_808",
+      "volume": 0.84,
+      "pan": 0.0,
+      "sidechain": 0.58,
+      "drive": 0.14,
+      "cutoff_hz": [540, 760, 560],
+      "notes": [
+        "C2:8", "C2:4", "Eb2:4",
+        "Db2:8", "Db2:4", "C2:4",
+        "C2:8", "G1:4", "Bb1:4",
+        "G1:8", "G1:4", "B1:4",
+        "C2:8", "C2:4", "Eb2:4",
+        "Ab1:8", "Ab1:4", "G1:4",
+        "F1:8", "F1:4", "Ab1:4",
+        "G1:8", "B1:4", "D2:4",
+        "C2:8", "C2:4", "Eb2:4",
+        "Db2:8", "F2:4", "Db2:4",
+        "C2:8", "Bb1:4", "Ab1:4",
+        "G1:8", "G1:4", "B1:4",
+        "Ab1:8", "Ab1:4", "C2:4",
+        "F1:8", "F1:4", "Ab1:4",
+        "Db2:8", "Db2:4", "C2:4",
+        "G1:8", "B1:4", "G1:4"
+      ]
+    },
+    {
+      "name": "boss_fm_bass",
+      "preset": "diesel_fm_bass",
+      "volume": 0.96,
+      "pan": 0.0,
+      "sidechain": 0.85,
+      "drive": 0.40,
+      "cutoff_hz": [1050, 2400, 1500, 2700, 1200],
+      "resonance": 0.34,
+      "notes": [
+        "C2:3", "C2:3", "C2:2", "Eb2:2", "C2:2", "G1:2", "Bb1:2",
+        "Db2:3", "Db2:3", "Db2:2", "F2:2", "Db2:2", "C2:2", "Bb1:2",
+        "C2:3", "C2:3", "C2:2", "Eb2:2", "G2:2", "Eb2:2", "C2:2",
+        "G1:3", "G1:3", "G1:2", "B1:2", "D2:2", "B1:2", "G1:2",
+        "C2:3", "C2:3", "C2:2", "Eb2:2", "C2:2", "G1:2", "Bb1:2",
+        "Ab1:3", "Ab1:3", "Ab1:2", "C2:2", "Eb2:2", "C2:2", "Ab1:2",
+        "F1:3", "F1:3", "F1:2", "Ab1:2", "C2:2", "Ab1:2", "F1:2",
+        "G1:3", "G1:3", "G1:2", "B1:2", "D2:2", "F2:2", "D2:2",
+        "C2:2", "C2:2", "C3:2", "C2:2", "Eb2:2", "C2:2", "G1:2", "Bb1:2",
+        "Db2:2", "Db2:2", "Db3:2", "Db2:2", "F2:2", "Db2:2", "C2:2", "Bb1:2",
+        "C2:2", "C2:2", "C3:2", "C2:2", "G2:2", "Eb2:2", "C2:2", "Bb1:2",
+        "G1:2", "G1:2", "G2:2", "G1:2", "B1:2", "D2:2", "F2:2", "D2:2",
+        "Ab1:2", "Ab1:2", "Ab2:2", "Ab1:2", "C2:2", "Eb2:2", "C2:2", "Ab1:2",
+        "F1:2", "F1:2", "F2:2", "F1:2", "Ab1:2", "C2:2", "Ab1:2", "F1:2",
+        "Db2:2", "Db2:2", "Db3:2", "Db2:2", "F2:2", "Db2:2", "C2:2", "Bb1:2",
+        "G1:2", "G1:2", "B1:2", "D2:2", "G2:2", "F2:2", "D2:2", "B1:2"
+      ]
+    },
+    {
+      "name": "boss_acid",
+      "preset": "acid_bass",
+      "volume": 0.48,
+      "pan": 0.28,
+      "octave": 1,
+      "sidechain": 0.72,
+      "drive": 0.26,
+      "delay_send": 0.34,
+      "cutoff_hz": [750, 1950, 1200, 2600, 950],
+      "resonance": 0.62,
+      "notes": [
+        "-:16", "-:16", "-:16", "-:16",
+        "-:16", "-:16", "-:16", "-:16",
+        "C2:2", "Eb2:2", "G2:2", "C2:2", "Bb1:2", "C2:2", "Eb2:2", "G2:2",
+        "Db2:2", "F2:2", "Ab2:2", "Db2:2", "C2:2", "Db2:2", "F2:2", "Ab2:2",
+        "C2:2", "Eb2:2", "G2:2", "Bb2:2", "G2:2", "Eb2:2", "C2:2", "G1:2",
+        "G1:2", "B1:2", "D2:2", "G2:2", "F2:2", "D2:2", "B1:2", "G1:2",
+        "Ab1:2", "C2:2", "Eb2:2", "Ab2:2", "Eb2:2", "C2:2", "Ab1:2", "G1:2",
+        "F1:2", "Ab1:2", "C2:2", "F2:2", "C2:2", "Ab1:2", "F1:2", "G1:2",
+        "Db2:2", "F2:2", "Ab2:2", "Db3:2", "Ab2:2", "F2:2", "Db2:2", "C2:2",
+        "G1:2", "B1:2", "D2:2", "F2:2", "G2:2", "F2:2", "D2:2", "B1:2"
+      ]
+    },
+    {
+      "name": "tense_strings",
+      "preset": "dark_strings",
+      "volume": 0.64,
+      "pan": 0.0,
+      "sidechain": 0.42,
+      "reverb_send": 0.62,
+      "cutoff_hz": [1150, 2300, 1450, 2600, 1250],
+      "resonance": 0.18,
+      "chords": [
+        "Cm:16", "Db:16", "Cm:16", "G7:16",
+        "Cm:16", "Ab:16", "Fm:16", "G7:16",
+        "Cm:16", "Db:16", "Cm:16", "G7:16",
+        "Ab:16", "Fm:16", "Db:16", "G7:16"
+      ],
+      "arp": "none"
+    },
+    {
+      "name": "boss_arp",
+      "preset": "cyber_arp",
+      "volume": 0.64,
+      "pan": -0.34,
+      "octave": 1,
+      "sidechain": 0.52,
+      "reverb_send": 0.34,
+      "delay_send": 0.44,
+      "cutoff_hz": [1050, 3200, 1600, 3800, 1200],
+      "resonance": 0.36,
+      "chords": [
+        "Cm:16", "Db:16", "Cm:16", "G7:16",
+        "Cm:16", "Ab:16", "Fm:16", "G7:16",
+        "Cm:16", "Db:16", "Cm:16", "G7:16",
+        "Ab:16", "Fm:16", "Db:16", "G7:16"
+      ],
+      "arp": "pulse16"
+    },
+    {
+      "name": "omen_brass",
+      "preset": "diesel_brass",
+      "volume": 0.62,
+      "pan": 0.14,
+      "sidechain": 0.45,
+      "drive": 0.22,
+      "reverb_send": 0.46,
+      "cutoff_hz": [1100, 1950, 1250],
+      "chords": [
+        "C5:8", "-:8", "Db5:6", "-:10",
+        "C5:6", "-:10", "G5:8", "-:8",
+        "C5:8", "-:8", "Ab5:6", "-:10",
+        "F5:6", "-:10", "G5:8", "-:8",
+        "C5:8", "-:8", "Db5:6", "-:10",
+        "C5:6", "-:10", "G5:8", "-:8",
+        "Ab5:8", "-:8", "F5:6", "-:10",
+        "Db5:6", "-:10", "G5:10", "-:6"
+      ],
+      "arp": "none"
+    },
+    {
+      "name": "boss_brass",
+      "preset": "diesel_brass",
+      "volume": 0.78,
+      "pan": 0.20,
+      "sidechain": 0.64,
+      "drive": 0.30,
+      "reverb_send": 0.38,
+      "cutoff_hz": [1800, 3400, 2200],
+      "chords": [
+        "C5:6", "-:4", "C5:2", "-:4",
+        "Db5:6", "-:4", "C5:2", "-:4",
+        "C5:6", "-:4", "Eb5:2", "-:4",
+        "G5:6", "-:2", "B5:4", "-:4",
+        "C5:6", "-:4", "C5:2", "-:4",
+        "Ab5:6", "-:4", "G5:2", "-:4",
+        "F5:6", "-:4", "Ab5:2", "-:4",
+        "G5:8", "B5:4", "-:4",
+        "C5:4", "-:2", "C5:2", "Eb5:4", "-:4",
+        "Db5:4", "-:2", "F5:2", "Db5:4", "-:4",
+        "C5:4", "-:2", "G5:2", "Eb5:4", "-:4",
+        "G5:6", "-:2", "B5:6", "-:2",
+        "Ab5:4", "-:2", "C5:2", "Ab5:4", "-:4",
+        "F5:4", "-:2", "Ab5:2", "F5:4", "-:4",
+        "Db5:6", "-:2", "C5:6", "-:2",
+        "G5:6", "B5:4", "D5:4", "-:2"
+      ],
+      "arp": "none"
+    },
+    {
+      "name": "boss_lead",
+      "preset": "supersaw_lead",
+      "volume": 0.66,
+      "pan": -0.16,
+      "sidechain": 0.56,
+      "drive": 0.22,
+      "reverb_send": 0.38,
+      "delay_send": 0.36,
+      "cutoff_hz": [2400, 4800, 3100, 5400, 2800],
+      "resonance": 0.26,
+      "notes": [
+        "C4:6", "Eb4:2", "G4:4", "F4:2", "Eb4:2",
+        "Db4:6", "F4:2", "Eb4:4", "C4:4",
+        "C4:4", "Eb4:4", "G4:4", "Ab4:4",
+        "G4:6", "F4:2", "D4:4", "B3:4",
+        "C4:6", "Eb4:2", "G4:4", "Bb4:2", "Ab4:2",
+        "Ab4:6", "G4:2", "Eb4:4", "C4:4",
+        "F4:4", "G4:4", "Ab4:4", "F4:4",
+        "G4:8", "B4:4", "G4:4",
+        "C5:4", "Bb4:2", "Ab4:2", "G4:4", "Eb4:4",
+        "Db5:4", "C5:2", "Bb4:2", "Ab4:4", "F4:4",
+        "G4:4", "Ab4:2", "G4:2", "Eb4:4", "C4:4",
+        "D4:4", "F4:4", "G4:4", "B4:4",
+        "C5:6", "Ab4:2", "Eb4:4", "Ab4:4",
+        "F4:6", "Ab4:2", "C5:4", "Ab4:4",
+        "Db5:6", "Bb4:2", "Ab4:4", "F4:4",
+        "G4:4", "B4:4", "D5:4", "B4:4"
+      ]
+    }
+  ],
+  "mixes": {
+    "boss_build": ["kick_omen", "anvil_boss", "sub_dread", "tense_strings", "boss_arp", "omen_brass"],
+    "boss_battle": ["kick_boss", "snare_boss", "clap_boss", "hat_boss", "open_hat_boss", "anvil_boss", "toms_boss", "boss_fm_bass", "boss_acid", "tense_strings", "boss_arp", "boss_brass", "boss_lead"]
+  }
+}

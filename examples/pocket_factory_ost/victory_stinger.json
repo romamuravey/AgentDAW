@@ -1,0 +1,94 @@
+{
+  "title": "Pocket Factory — Victory Fanfare",
+  "bpm": 124,
+  "bars": 2,
+  "key": "D major",
+  "swing": 0.0,
+  "loop_seamless": false,
+  "master": {
+    "reverb_room": 0.72,
+    "reverb_damp": 0.38,
+    "delay_feedback": 0.32,
+    "delay_sixteenths": 3.0,
+    "glue_comp": true,
+    "limiter_ceiling_db": -1.0
+  },
+  "tracks": [
+    {
+      "name": "kick",
+      "preset": "punchy_kick",
+      "volume": 1.05,
+      "pan": 0.0,
+      "drive": 0.14,
+      "steps": "x---o---x------- | x---------------"
+    },
+    {
+      "name": "snare",
+      "preset": "industrial_snare",
+      "volume": 0.84,
+      "pan": 0.0,
+      "drive": 0.20,
+      "reverb_send": 0.38,
+      "steps": "----o-------x-xx | ----------------"
+    },
+    {
+      "name": "anvil_chest",
+      "preset": "metallic_perc",
+      "volume": 0.62,
+      "pan": -0.28,
+      "octave": 1,
+      "reverb_send": 0.45,
+      "steps": "x-------o------- | x---------------"
+    },
+    {
+      "name": "sub_win",
+      "preset": "sub_808",
+      "volume": 0.85,
+      "pan": 0.0,
+      "cutoff_hz": [800, 500],
+      "notes": [
+        "D2:4", "F#2:4", "A2:4", "A1:4",
+        "D2:12", "-:4"
+      ]
+    },
+    {
+      "name": "brass_fanfare",
+      "preset": "diesel_brass",
+      "volume": 0.88,
+      "pan": 0.0,
+      "drive": 0.20,
+      "reverb_send": 0.44,
+      "cutoff_hz": [1900, 4200, 3200],
+      "chords": [
+        "D:4", "G:4", "A:4", "A7:4",
+        "Dadd9:12", "-:4"
+      ],
+      "arp": "none"
+    },
+    {
+      "name": "lead_fanfare",
+      "preset": "supersaw_lead",
+      "volume": 0.78,
+      "pan": -0.14,
+      "reverb_send": 0.44,
+      "delay_send": 0.36,
+      "cutoff_hz": [3200, 6200, 4400],
+      "notes": [
+        "D4:3", "F#4:3", "A4:2", "B4:4", "C#5:4",
+        "D5:12", "-:4"
+      ]
+    },
+    {
+      "name": "bell_sparkle",
+      "preset": "plucked_bell",
+      "volume": 0.66,
+      "pan": 0.32,
+      "reverb_send": 0.56,
+      "delay_send": 0.48,
+      "notes": [
+        "A4:2", "D5:2", "F#5:2", "A5:2", "E5:2", "A5:2", "C#5:2", "E5:2",
+        "D5:4", "F#5:4", "A5:4", "-:4"
+      ]
+    }
+  ]
+}
