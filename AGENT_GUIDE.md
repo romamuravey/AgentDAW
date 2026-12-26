@@ -1,10 +1,10 @@
-# AgentDAW — 1-Page AI Agent Cheatsheet
+# AgentDAW v1.0.0 — 1-Page AI Agent Cheatsheet
 
-Use `agentdaw.exe` via **MCP** (`agentdaw mcp`) or **CLI** to compose studio-quality looping game music and procedural SFX without any GUI.
+Use `agentdaw.exe` via **MCP** (`agentdaw mcp`) or **CLI** to compose **any genre** (orchestral, acoustic, rock/metal, jazz, 8-bit chiptune, ambient, electronic) and procedural SFX.
 
 ---
 
-## 1. Connect as MCP Server (Recommended)
+## 1. Connect as MCP Server
 
 ```json
 {
@@ -17,55 +17,29 @@ Use `agentdaw.exe` via **MCP** (`agentdaw mcp`) or **CLI** to compose studio-qua
 }
 ```
 
-**Workflow:** `get_schema` -> `list_presets` -> write JSON -> `validate_song` -> `render_song` (with `analyze: true`) -> inspect `approx_lufs`, `clipping`, `loop_seam_click_db`, `low_mid_high_ratio` -> iterate if needed.
+**Tools (7):** `get_schema`, `list_presets`, `validate_song`, `render_song` (`output_path`, `stems_dir`, `export_stems`, `export_midi`, `sf2_path`, `analyze`), `export_midi`, `render_sfx`, `analyze_wav`.
 
 ---
 
-## 2. CLI Quick Reference
+## 2. Genre Recipes (Zero External Files Needed)
 
-```bash
-agentdaw schema                                            # Print JSON schema
-agentdaw presets                                           # List all 28 presets
-agentdaw render song.json -o out.wav --analyze             # Single master WAV
-agentdaw render song.json --stems out_dir --analyze        # Adaptive mixes (build.wav, battle.wav)
-agentdaw sfx tesla_zap --seed 7 -o zap.wav --analyze       # Procedural SFX
-agentdaw analyze out.wav                                   # Mix telemetry JSON
-```
+| Genre | Time Sig / Feel | Recommended Presets & FX |
+|---|---|---|
+| **RPG / Acoustic Waltz** | `"time_signature": "3/4"`, `tempo_changes` ritardando | `karplus_strong` (harp `pluck_pos: 0.42`, nylon bass), `modal_bell` (`bell`), `dark_strings` + hall reverb (`room_size: 0.84`) |
+| **8-Bit Chiptune** | `"4/4"`, 150–175 BPM | `chiptune` (`pulse` duty `0.25`/`0.125`, `arp: "chip"`, `triangle` bass, `noise` drums) |
+| **Lo-Fi / Jazz** | `"4/4"`, `swing: 0.22`, `humanize: { timing_ms: 14, velocity_jitter: 0.14 }` | `warm_pad` (`Dm9`, `G9`, `Cmaj9`, `A7`), `karplus_strong` upright bass, `modal_bell` (`vibraphone`), `soft_kick` |
+| **Heavy Rock / Metal** | `"4/4"`, `humanize: { timing_ms: 7 }` | Double-tracked `karplus_strong` power chords (`D5`, `G5`) panned `±0.72` with `overdrive: 0.65`, `distortion: 0.85`, `cabinet_hz: 3600`, `eq` mid-scoop |
+| **Orchestra / Acoustic (SF2)** | Any (`3/4`, `5/4`, `7/8`) | `"preset": "soundfont"`, `"program": 40` (Violin), `42` (Cello), `60` (Horn), `46` (Harp), `"drum_kit": true` + `"fallback_synth"` |
 
 ---
 
-## 3. Declarative `song.json` Format
+## 3. Expressive `song.json` Features
 
-```json
-{
-  "title": "Factory Pulse",
-  "bpm": 124,
-  "bars": 4,
-  "key": "D minor",
-  "swing": 0.06,
-  "loop_seamless": true,
-  "tracks": [
-    { "name": "kick", "preset": "punchy_kick", "volume": 1.0, "steps": "x---x---x---x---" },
-    { "name": "bass", "preset": "diesel_fm_bass", "volume": 0.9, "sidechain": 0.8, "drive": 0.3,
-      "cutoff_hz": [800, 2200], "notes": ["D2:4", "D2:2", "F2:2", "A2:4", "-:4"] },
-    { "name": "arp", "preset": "cyber_arp", "volume": 0.65, "pan": -0.3, "octave": 1,
-      "reverb_send": 0.35, "delay_send": 0.4, "chords": ["Dm:16", "Bb:16", "C:16", "A7:16"], "arp": "updown16" }
-  ],
-  "mixes": {
-    "build": ["bass", "arp"],
-    "battle": ["kick", "bass", "arp"]
-  }
-}
-```
-
-### Three Ways to Write Parts (auto-loop to `bars * 16` steps)
-1. **Rhythm Grid (`steps`)**: `x` = 1.0, `o` = 0.7, `.` = 0.4, `-` = rest (`|` and spaces ignored).
-2. **Notes (`notes`)**: `"NOTE:DUR_16THS[:VEL]"` — e.g. `["D2:4", "F2:2", "Bb2:2:0.75", "-:8"]`.
-3. **Chords + Arp (`chords`, `arp`)**: `"CHORD:DUR_16THS"` (`maj`, `m`, `7`, `m7`, `maj7`, `5`, `sus2`, `sus4`, `dim`, `aug`, `add9`, `9`, `m9`) + `"arp": "none" | "up16" | "down16" | "updown16" | "pulse8" | "pulse16"`.
-
-### Key Mixing Tips for AI Agents
-- **Sidechain pump**: Any active `punchy_kick` or `soft_kick` drives the sidechain bus. Set `"sidechain": 0.6..0.85` on bass/pads/leads for punchy groove.
-- **Filter movement**: Use `"cutoff_hz": [600, 2800, 1200]` to sweep brightness smoothly across the loop.
-- **Seamless loops**: Always keep `"loop_seamless": true` for game BGM (wraps reverb/delay from end into bar 1; target `loop_seam_click_db < -40 dB`).
-- **Adaptive music**: Define `"mixes": { "build": [...], "battle": [...] }` and render with `--stems <dir>` — all output `.wav` files are guaranteed identical in exact sample count for crossfading in Unity/Godot/Unreal.
-- **Target mix metrics**: `clipping: false`, `peak_db ≈ -1.0`, `approx_lufs` around `-14` to `-9` LUFS, `stereo_width` around `0.20`–`0.45`, balanced `low_mid_high_ratio`.
+- **Time signatures:** `"time_signature": "3/4" | "4/4" | "5/4" | "6/8" | "7/8" | "12/8"` (1 bar = `N * 16 / D` sixteenth steps).
+- **Tempo map:** `"tempo_changes": [{ "bar": 6.0, "bpm": 92, "curve": "ritardando", "duration_bars": 2.0 }]`.
+- **Humanize:** `"humanize": { "timing_ms": 10.0, "velocity_jitter": 0.12, "seed": 42 }` (song-wide or per-track).
+- **Vibrato, Glide & Pitch Bend:** `"vibrato": { "rate_hz": 5.5, "depth_cents": 22 }`, `"legato": true`, `"glide_ms": 40`, `"pitch_bend": [0, 2, 0]`, or per-note `"D5:6:0.95:bend+2"`.
+- **Automation curves** (`volume`, `pan`, `cutoff_hz`): single number `0.8`, control points `[0.4, 0.9, 0.6]`, or `{ "from": 0.3, "to": 1.0, "curve": "crescendo" | "diminuendo" | "fade_in" | "fade_out" | "smooth" }`.
+- **Patterns:** `steps` (`x`/`o`/`.`/`-`), `notes` (`"NOTE:DUR[:VEL][:bend±N]"`), `chords` (`Dm9`, `Cmaj9`, `G9`, `D5`, `A7`, `m7b5`, `sus4`) + `arp` (`none`, `up16`, `down16`, `updown16`, `pulse8`, `pulse16`, `chip`).
+- **Stems & MIDI:** `--stems <dir>` renders sample-synced `mixes` (or per-track stems when `mixes` is empty); `--export-midi <out.mid>` exports SMF Type 1 MIDI.
+- **Safety guarantee:** True-peak brickwall limiter at `-1.0 dBTP` + NaN sanitizer (`clipping: false`, `has_nan: false`).

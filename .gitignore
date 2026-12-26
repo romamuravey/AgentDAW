@@ -3,12 +3,14 @@
 **/*.rs.bk
 *.pdb
 
-# Rendered example audio & test WAV outputs
-examples/out/*.wav
+# Rendered audio, MIDI outputs & large SoundFont banks
 examples/out/
+examples/v1_showcase/out/
 *.wav
+*.sf2
+*.mid
 
-# Prebuilt binaries (publish via GitHub Releases)
+# Prebuilt binaries (published via GitHub Releases)
 *.exe
 
 # Temporary & OS files

@@ -1,8 +1,8 @@
 [package]
 name = "agentdaw"
-version = "0.1.0"
+version = "1.0.0"
 edition = "2021"
-description = "Ultra-lightweight headless DAW & MCP server built for AI agents"
+description = "Ultra-lightweight universal headless DAW & MCP server built for AI agents"
 
 [[bin]]
 name = "agentdaw"
@@ -11,6 +11,7 @@ path = "src/main.rs"
 [dependencies]
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+rustysynth = "1"
 
 [profile.release]
 opt-level = "z"
